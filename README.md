@@ -1,4 +1,4 @@
-# FinPlan India - Personal Financial Advisor
+# FinPlan India - Personal Financial Advisor Project
 
 FinPlan India is an ML-powered financial advisory system that helps users understand their financial condition and discover government schemes they are eligible for.
 
