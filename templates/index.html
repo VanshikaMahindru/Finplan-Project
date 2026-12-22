@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPlan India - Personal Financial Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent2: #7c3aed;
+      --green: #059669;
+      --red: #dc2626;
+      --yellow: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --light: #f8fafc;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, .10);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, .14);
+      --radius: 14px;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .25);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .logo-text h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-text p {
+      font-size: .68rem;
+      color: #a5b4fc;
+      margin-top: 1px;
+    }
+
+    .header-pill {
+      font-size: .68rem;
+      font-weight: 600;
+      background: rgba(167, 139, 250, .15);
+      color: #c4b5fd;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(167, 139, 250, .3);
+    }
+
+    .wizard-wrap {
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 0 20px 60px;
+    }
+
+    .progress-header {
+      margin-bottom: 28px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-step-label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    .progress-count {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .5s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .progress-steps-dots {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background .3s, transform .3s;
+      flex-shrink: 0;
+    }
+
+    .dot.done {
+      background: var(--accent);
+    }
+
+    .dot.active {
+      background: var(--accent2);
+      transform: scale(1.4);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, .2);
+    }
+
+    .step-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 36px 40px 32px;
+      border: 1px solid var(--border);
+      animation: slideIn .3s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .step-icon.purple {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    }
+
+    .step-icon.blue {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    }
+
+    .step-icon.green {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    }
+
+    .step-icon.amber {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+
+    .step-icon.pink {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+    }
+
+    .step-icon.indigo {
+      background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    }
+
+    .step-icon.teal {
+      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -.3px;
+    }
+
+    .step-subtitle {
+      font-size: .84rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .field-hint {
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type=text],
+    input[type=number],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: .9rem;
+      font-family: var(--font);
+      background: var(--light);
+      color: var(--text);
+      outline: none;
+      transition: border-color .18s, box-shadow .18s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type=text]:focus,
+    input[type=number]:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .1);
+    }
+
+    input.error,
+    select.error {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, .1) !important;
+    }
+
+    .error-msg {
+      font-size: .73rem;
+      color: var(--red);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .input-prefix-wrap {
+      position: relative;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .input-prefix-wrap input {
+      padding-left: 30px;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .radio-card input[type=radio] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-card-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--light);
+      transition: all .18s;
+      text-align: center;
+      min-height: 70px;
+    }
+
+    .radio-card input:checked+.radio-card-inner {
+      border-color: var(--accent);
+      background: #ede9fe;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+    }
+
+    .radio-card-inner .rc-icon {
+      font-size: 1.4rem;
+    }
+
+    .radio-card-inner .rc-label {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .radio-card-inner .rc-sub {
+      font-size: .7rem;
+      color: var(--muted);
+    }
+
+    .radio-card:hover .radio-card-inner {
+      border-color: #a5b4fc;
+      background: #f5f3ff;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .15s;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toggle-item.active {
+      border-color: var(--accent);
+      background: #f5f3ff;
+    }
+
+    .toggle-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toggle-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .toggle-label {
+      font-size: .86rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 100px;
+      transition: background .2s;
+      cursor: pointer;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform .2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    }
+
+    .toggle-switch input:checked+.toggle-slider {
+      background: var(--accent);
+    }
+
+    .toggle-switch input:checked+.toggle-slider::before {
+      transform: translateX(16px);
+    }
+
+    .policy-premium-row {
+      display: none;
+      width: 100%;
+      padding: 12px 14px 4px 14px;
+      background: #f0f4ff;
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      margin-top: 4px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .policy-premium-row.open {
+      display: flex;
+    }
+
+    .policy-premium-row .field-group {
+      flex: 1;
+      min-width: 140px;
+      margin-bottom: 10px;
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media(max-width:500px) {
+      .inv-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .inv-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .inv-card input[type=checkbox] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .inv-card-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 14px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--light);
+      transition: all .18s;
+      text-align: center;
+      min-height: 72px;
+    }
+
+    .inv-card input:checked+.inv-card-inner {
+      border-color: var(--accent);
+      background: #ede9fe;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+    }
+
+    .inv-card:hover .inv-card-inner {
+      border-color: #a5b4fc;
+      background: #f5f3ff;
+    }
+
+    .inv-card-inner .ic-icon {
+      font-size: 1.35rem;
+    }
+
+    .inv-card-inner .ic-label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .inv-card-inner .ic-check {
+      display: none;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      color: #fff;
+      font-size: .6rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inv-card input:checked~.inv-card-inner .ic-check {
+      display: flex;
+    }
+
+    #inv-amounts-wrap {
+      margin-top: 4px;
+    }
+
+    .inv-amount-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f0f4ff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      animation: slideIn .25s ease;
+    }
+
+    .inv-amount-row .inv-row-icon {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .inv-amount-row .inv-row-label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 130px;
+    }
+
+    .inv-amount-row .inv-row-fields {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .inv-amount-row .inv-row-fields .field-group {
+      flex: 1;
+      min-width: 120px;
+      margin-bottom: 0;
+    }
+
+    .reveal-block {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .4s ease, opacity .3s ease, margin .3s ease;
+      margin-top: 0;
+    }
+
+    .reveal-block.open {
+      max-height: 1000px;
+      opacity: 1;
+      margin-top: 14px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 500;
+      background: var(--light);
+      transition: all .15s;
+      user-select: none;
+    }
+
+    .chip-label input[type=checkbox] {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .chip-label:has(input:checked) {
+      background: #ede9fe;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .range-wrap {
+      padding: 4px 0;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, var(--accent) 57%, var(--border) 57%);
+      border-radius: 100px;
+      outline: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, .4);
+      cursor: pointer;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .range-value-display {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 12px;
+    }
+
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      border: none;
+      transition: all .18s;
+    }
+
+    .btn-back {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 11px 22px;
+    }
+
+    .btn-back:hover {
+      background: var(--light);
+      color: var(--text);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, .35);
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, .45);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--green), #047857);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, .3);
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+    }
+
+    #validation-banner {
+      display: none;
+      margin-bottom: 16px;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    #validation-banner.show {
+      display: block;
+    }
+
+    .vb-title {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vb-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .vb-list li {
+      font-size: .78rem;
+      color: #991b1b;
+      padding: 3px 0 3px 16px;
+      position: relative;
+    }
+
+    .vb-list li::before {
+      content: '•';
+      position: absolute;
+      left: 4px;
+    }
+
+    #loading-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .loader {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #e0e7ff;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-text {
+      font-size: .95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .loading-sub {
+      font-size: .8rem;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    #results-screen {
+      display: none;
+    }
+
+    .result-hero {
+      text-align: center;
+      padding: 28px 32px 24px;
+    }
+
+    .result-hero h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .result-hero p {
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: .88rem;
+      font-weight: 700;
+      margin: 16px 0;
+    }
+
+    .risk-badge.Low {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .risk-badge.Medium {
+      background: #fef3c7;
+      color: #78350f;
+      border: 1.5px solid #fcd34d;
+    }
+
+    .risk-badge.High {
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1.5px solid #fca5a5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    @media(max-width:500px) {
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .kpi-box {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .kpi-box .kv {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .kpi-box .kl {
+      font-size: .67rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+
+    .alert-strip {
+      background: #fff7ed;
+      border: 1.5px solid #fed7aa;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: .83rem;
+      color: #92400e;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .alert-strip.critical {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .res-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .res-section-header {
+      padding: 14px 18px;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .res-section-body {
+      padding: 16px 18px;
+    }
+
+    .alloc-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .alloc-label {
+      font-size: .78rem;
+      color: var(--muted);
+      min-width: 160px;
+    }
+
+    .alloc-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .alloc-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .6s ease;
+    }
+
+    .alloc-value {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .advice-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .84rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .advice-item:last-child {
+      border-bottom: none;
+    }
+
+    .advice-arrow {
+      color: var(--accent);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .scheme-card {
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: box-shadow .18s, transform .12s, border-color .18s;
+      position: relative;
+    }
+
+    .scheme-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+      border-color: #a5b4fc;
+    }
+
+    .scheme-card h4 {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      padding-right: 60px;
+    }
+
+    .scheme-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: .68rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .scheme-preview {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .scheme-details-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: .7rem;
+      color: var(--accent);
+      font-weight: 600;
+      background: #e0e7ff;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .86rem;
+    }
+
+    .budget-row:last-child {
+      border-bottom: none;
+    }
+
+    .budget-row.sub {
+      padding: 6px 0 6px 20px;
+    }
+
+    .budget-label {
+      color: var(--muted);
+    }
+
+    .budget-label.strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .budget-value {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .budget-value.accent {
+      color: var(--accent);
+    }
+
+    .budget-value.red {
+      color: var(--red);
+    }
+
+    .budget-value.green {
+      color: var(--green);
+    }
+
+    .budget-value.sub {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .profile-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .profile-chip {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    .btn-restart {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 600;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all .15s;
+      margin-top: 20px;
+    }
+
+    .btn-restart:hover {
+      background: var(--light);
+      color: var(--text);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: popIn .2s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.93);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      position: relative;
+    }
+
+    .modal-head h3 {
+      font-size: .96rem;
+      font-weight: 700;
+      padding-right: 36px;
+      line-height: 1.4;
+    }
+
+    .modal-head p {
+      font-size: .72rem;
+      opacity: .7;
+      margin-top: 3px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, .15);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: .95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, .28);
+    }
+
+    .modal-body-inner {
+      padding: 22px 24px;
+    }
+
+    .modal-section {
+      margin-bottom: 18px;
+    }
+
+    .modal-section h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--accent);
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-section p {
+      font-size: .84rem;
+      color: #334155;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .step-section {
+      display: none;
+    }
+
+    .step-section.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🇮🇳</div>
+      <div class="logo-text">
+        <h1>FinPlan India</h1>
+        <p>Personal Financial Advisor · ML-Powered</p>
+      </div>
+    </div>
+    <div class="header-pill">Decision Tree + Random Forest</div>
+  </header>
+
+  <div class="wizard-wrap" id="wizard-wrap">
+
+    <div class="progress-header" id="progress-header">
+      <div class="progress-meta">
+        <span class="progress-step-label" id="step-label">About You</span>
+        <span class="progress-count" id="step-count">Step 1 of 7</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill" style="width:14.2%"></div>
+      </div>
+      <div class="progress-steps-dots" id="dots-row"></div>
+    </div>
+
+    
+    <div class="step-section active" id="step-1">
+      <div class="step-card">
+        <div class="step-icon purple">👤</div>
+        <div class="step-title">Tell us about yourself</div>
+        <div class="step-subtitle">Basic details to personalise your financial plan.</div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Age</label>
+            <input type="number" id="age" placeholder="e.g. 30" min="18" max="80" />
+            <div class="error-msg" id="err-age">Enter a valid age (18–80)</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Gender</label>
+            <select id="gender">
+              <option value="">Prefer not to say</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Marital Status</label>
+          <div class="radio-grid-3">
+            <label class="radio-card"><input type="radio" name="marital" value="Single" checked />
+              <div class="radio-card-inner">
+                <div class="rc-label">Single</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="marital" value="Married" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Married</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="marital" value="Divorced" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Divorced</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="reveal-block" id="reveal-children">
+          <div class="section-divider"></div>
+          <div class="section-label">Children</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label">Number of Children</label>
+              <input type="number" id="num_children" value="0" min="0" max="10" />
+              <div class="error-msg" id="err-children">Children require Married status</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Other Dependents</label>
+              <input type="number" id="dependents" value="0" min="0" max="10" />
+              <div class="field-hint">Parents, in-laws, siblings, etc.</div>
+            </div>
+          </div>
+          <div class="reveal-block" id="reveal-child-plans">
+            <div class="section-label">Children's Goals</div>
+            <div class="chip-group">
+              <label class="chip-label"><input type="checkbox" id="child_plan_education" />Higher Education</label>
+              <label class="chip-label"><input type="checkbox" id="child_plan_marriage" /> Marriage Fund</label>
+              <label class="chip-label"><input type="checkbox" id="child_plan_abroad" /> Study Abroad</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Do you have a disability? <span
+              style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(Helps match Divyangjan &
+              PwD schemes)</span></label>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="has_disability" value="no" checked onchange="toggleDisability()" />
+              <div class="radio-card-inner">
+                <div class="rc-label">No</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="has_disability" value="yes" onchange="toggleDisability()" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Yes</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="reveal-block" id="reveal-disability">
+          <div class="section-label">Select your disability type(s) <span
+              style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(Select all that
+              apply)</span></div>
+          <div class="chip-group">
+            <label class="chip-label"><input type="checkbox" class="disability-type" value="Physical/Locomotor" />♿
+              Physical / Locomotor</label>
+            <label class="chip-label"><input type="checkbox" class="disability-type" value="Visual Impairment" />👁
+              Visual Impairment</label>
+            <label class="chip-label"><input type="checkbox" class="disability-type"
+                value="Hearing/Speech Impairment" />👂 Hearing / Speech</label>
+            <label class="chip-label"><input type="checkbox" class="disability-type"
+                value="Intellectual/Developmental" />🧠 Intellectual / Developmental</label>
+            <label class="chip-label"><input type="checkbox" class="disability-type"
+                value="Chronic/Other Specified" />💊 Chronic / Other</label>
+          </div>
+          <div
+            style="margin-top:10px;padding:10px 14px;background:#ede9fe;border:1.5px solid #a5b4fc;border-radius:8px;font-size:.78rem;color:#3730a3;">
+             A UDID card (Unique Disability ID) is required for most PwD government schemes.
+            Apply at <strong>uniqueiddisability.gov.in</strong>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <div></div>
+          <button class="btn btn-next" onclick="goToStep(2)">Continue -></button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="step-section" id="step-2">
+      <div class="step-card">
+        <div class="step-title">Your Background</div>
+        <div class="step-subtitle">Helps us match state-specific and community-targeted government schemes.</div>
+
+        <div class="field-group">
+          <label class="field-label">State / Union Territory</label>
+          <select id="state">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunachal Pradesh</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Chandigarh</option>
+            <option>Chhattisgarh</option>
+            <option>Delhi</option>
+            <option>Goa</option>
+            <option>Gujarat</option>
+            <option>Haryana</option>
+            <option>Himachal Pradesh</option>
+            <option>Jammu</option>
+            <option>Jharkhand</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Ladakh</option>
+            <option>Madhya Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Manipur</option>
+            <option>Meghalaya</option>
+            <option>Mizoram</option>
+            <option>Nagaland</option>
+            <option>Odisha</option>
+            <option>Puducherry</option>
+            <option>Punjab</option>
+            <option>Rajasthan</option>
+            <option>Sikkim</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Tripura</option>
+            <option>Uttar Pradesh</option>
+            <option>Uttarakhand</option>
+            <option>West Bengal</option>
+            <option value="Other">Other / Prefer not to say</option>
+          </select>
+          <div class="error-msg" id="err-state">Please select your state</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Community / Category</label>
+            <select id="community">
+              <option value="general">General</option>
+              <option value="obc">OBC (Other Backward Class)</option>
+              <option value="sc">SC (Scheduled Caste)</option>
+              <option value="st">ST (Scheduled Tribe)</option>
+              <option value="minority">Minority Community</option>
+              <option value="brahmin">Brahmin</option>
+              <option value="all">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Religion</label>
+            <select id="religion">
+              <option value="hindu">Hindu</option>
+              <option value="muslim">Muslim</option>
+              <option value="christian">Christian</option>
+              <option value="sikh">Sikh</option>
+              <option value="buddhist">Buddhist</option>
+              <option value="jain">Jain</option>
+              <option value="parsi">Parsi / Zoroastrian</option>
+              <option value="any">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(1)">← Back</button>
+          <button class="btn btn-next" onclick="goToStep(3)">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="step-section" id="step-3">
+      <div class="step-card">
+        <div class="step-title">Income & Occupation</div>
+        <div class="step-subtitle">Enter your monthly take-home pay.</div>
+
+        <div class="field-group">
+          <label class="field-label">Monthly Income (₹)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">₹</span>
+            <input type="number" id="income" placeholder="e.g. 55000" min="0" />
+          </div>
+          <div class="error-msg" id="err-income">Please enter a valid income greater than ₹0</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Occupation</label>
+          <div class="radio-grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));">
+            <label class="radio-card"><input type="radio" name="occupation" value="Salaried" checked />
+              <div class="radio-card-inner">
+                <div class="rc-label">Salaried</div>
+                <div class="rc-sub">Job / Employee</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Self_Employed" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Self-Employed</div>
+                <div class="rc-sub">Professional / Consultant</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Business" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Business Owner</div>
+                <div class="rc-sub">MSME / Shop</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Freelancer" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Freelancer</div>
+                <div class="rc-sub">Variable income</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Entrepreneur" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Entrepreneur</div>
+                <div class="rc-sub">Startup / New Biz</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Farmer" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Farmer / Kisan</div>
+                <div class="rc-sub">Agriculture / Horticulture</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Fisherman" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Fisherman</div>
+                <div class="rc-sub">Fishing / Aquaculture</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Labour" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Labour / Worker</div>
+                <div class="rc-sub">Construction / Daily Wage</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Artisan" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Artisan / Weaver</div>
+                <div class="rc-sub">Craft / Handloom</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="occupation" value="Student" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Student</div>
+                <div class="rc-sub">Full-time Studies</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Highest Education Qualification</label>
+          <select id="education_qualification">
+            <option value="">Prefer not to say / Not applicable</option>
+            <option value="No Formal Education">No Formal Education</option>
+            <option value="10th">10th Pass (Matriculate)</option>
+            <option value="12th">12th Pass / Intermediate</option>
+            <option value="Diploma">Diploma / ITI / Polytechnic</option>
+            <option value="Graduate">Graduate / Bachelor's Degree</option>
+            <option value="Postgraduate">Postgraduate / Master's Degree</option>
+            <option value="PhD">PhD / Doctorate</option>
+          </select>
+          <div class="field-hint">Used to match education-specific scholarship and training schemes</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">City Tier</label>
+          <div class="radio-grid-3">
+            <label class="radio-card"><input type="radio" name="city_tier" value="Tier_1" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Tier 1</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="city_tier" value="Tier_2" checked />
+              <div class="radio-card-inner">
+                <div class="rc-label">Tier 2</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="city_tier" value="Tier_3" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Tier 3 / Rural</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(2)">← Back</button>
+          <button class="btn btn-next" onclick="goToStep(4)">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-section" id="step-4">
+      <div class="step-card">
+        <div class="step-title">Housing & Monthly Expenses</div>
+        <div class="step-subtitle">Enter what you spend each month — leave at ₹0 if not applicable.</div>
+
+        <div class="field-group">
+          <label class="field-label">Housing Status</label>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="housing" value="Rent" checked onchange="toggleRent()" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Renting</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="housing" value="Own" onchange="toggleRent()" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Own Home</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="reveal-block open" id="reveal-rent">
+          <div class="field-group">
+            <label class="field-label">Monthly Rent (₹)</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="rent"
+                placeholder="e.g. 12000" value="0" /></div>
+            <div class="error-msg" id="err-rent">Rent cannot exceed monthly income</div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-label">Monthly Expenses (₹)</div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Loan EMI</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="loan_repayment"
+                placeholder="0" value="0" /></div>
+            <div class="error-msg" id="err-emi">EMI cannot exceed monthly income</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Groceries</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="groceries"
+                placeholder="0" value="0" /></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Transport</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="transport"
+                placeholder="0" value="0" /></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Healthcare</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="healthcare"
+                placeholder="0" value="0" /></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Education</label>
+            <div class="input-prefix-wrap"><span class="input-prefix">₹</span><input type="number" id="education"
+                placeholder="0" value="0" /></div>
+          </div>
+          <div class="field-group"></div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(3)">← Back</button>
+          <button class="btn btn-next" onclick="goToStep(5)">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-section" id="step-5">
+      <div class="step-card">
+        <div class="step-title">Insurance Coverage</div>
+        <div class="step-subtitle">Toggle each policy you hold — premium fields appear per selection.</div>
+
+        <div class="section-label">Select the policies you have</div>
+
+        
+        <div class="toggle-list">
+          <div>
+            <div class="toggle-item" id="ti-life">
+              <div class="toggle-item-left">
+                <div>
+                  <div class="toggle-label">Life Insurance / Term Plan</div>
+                  <div class="toggle-sub">Covers family if something happens to you</div>
+                </div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="has_life_insurance" onchange="handlePolicyToggle('life')" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="policy-premium-row" id="ppr-life">
+              <div class="field-group">
+                <label class="field-label">Premium Amount (₹)</label>
+                <div class="input-prefix-wrap"><span class="input-prefix">₹</span>
+                  <input type="number" id="life_insurance_premium" placeholder="e.g. 1200" value="0" min="0" />
+                </div>
+                <div class="error-msg" id="err-life-prem">Please enter your Life Insurance premium</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Payment Frequency</label>
+                <select id="life_insurance_frequency">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="half-yearly">Half-Yearly</option>
+                  <option value="yearly" selected>Yearly / Annual</option>
+                </select>
+                <div class="field-hint">We'll normalise to monthly</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="toggle-item" id="ti-health">
+              <div class="toggle-item-left">
+                <div>
+                  <div class="toggle-label">Health Insurance / Mediclaim</div>
+                  <div class="toggle-sub">Covers hospitalisation &amp; medical bills</div>
+                </div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="has_health_insurance" onchange="handlePolicyToggle('health')" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="policy-premium-row" id="ppr-health">
+              <div class="field-group">
+                <label class="field-label">Premium Amount (₹)</label>
+                <div class="input-prefix-wrap"><span class="input-prefix">₹</span>
+                  <input type="number" id="health_insurance_premium" placeholder="e.g. 800" value="0" min="0" />
+                </div>
+                <div class="error-msg" id="err-health-prem">Please enter your Health Insurance premium</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Payment Frequency</label>
+                <select id="health_insurance_frequency">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="half-yearly">Half-Yearly</option>
+                  <option value="yearly" selected>Yearly / Annual</option>
+                </select>
+                <div class="field-hint">We'll normalise to monthly</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="toggle-item" id="ti-car">
+              <div class="toggle-item-left">
+                <div>
+                  <div class="toggle-label">Vehicle Insurance</div>
+                  <div class="toggle-sub">Car or two-wheeler coverage</div>
+                </div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="has_car_insurance" onchange="handlePolicyToggle('car')" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="policy-premium-row" id="ppr-car">
+              <div class="field-group">
+                <label class="field-label">Premium Amount (₹)</label>
+                <div class="input-prefix-wrap"><span class="input-prefix">₹</span>
+                  <input type="number" id="car_insurance_premium" placeholder="e.g. 6000" value="0" min="0" />
+                </div>
+                <div class="error-msg" id="err-car-prem">Please enter your Vehicle Insurance premium</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Payment Frequency</label>
+                <select id="car_insurance_frequency">
+                  <option value="monthly">Monthly</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="half-yearly">Half-Yearly</option>
+                  <option value="yearly" selected>Yearly / Annual</option>
+                </select>
+                <div class="field-hint">We'll normalise to monthly</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="margin-top:14px;padding:10px 14px;background:var(--light);border:1px solid var(--border);border-radius:8px;font-size:.78rem;color:var(--muted);">
+          💡 No insurance selected? That's okay — we'll flag the gaps in your plan.
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(4)">← Back</button>
+          <button class="btn btn-next" onclick="goToStep(6)">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="step-section" id="step-6">
+      <div class="step-card">
+        <div class="step-title">Investments & Financial Goals</div>
+        <div class="step-subtitle">Select all instruments you currently invest in — enter the amount for each.</div>
+
+        <div class="section-label">Which instruments do you currently invest in? <span
+            style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(Select all that
+            apply)</span></div>
+
+        <div class="inv-grid" id="inv-grid">
+          <label class="inv-card">
+            <input type="checkbox" value="Mutual_Funds" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Mutual Funds / SIP</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="ELSS" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">ELSS / Tax Saver</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="Stocks" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Stocks / Equity</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="FD" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Fixed Deposit</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="PPF" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">PPF</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="NPS" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">NPS</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="Gold" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Gold / SGB</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="Real_Estate" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Real Estate</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+          <label class="inv-card">
+            <input type="checkbox" value="Crypto" onchange="updateInvAmounts()" />
+            <div class="inv-card-inner">
+              <div class="ic-label">Crypto</div>
+              <div class="ic-check">✓</div>
+            </div>
+          </label>
+        </div>
+        
+        <div id="inv-amounts-wrap"></div>
+        
+        <div id="inv-total-bar"
+          style="display:none;margin-top:8px;padding:12px 16px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:.82rem;color:#14532d;font-weight:600;">Total Monthly Investment</span>
+          <span style="font-size:1rem;font-weight:800;color:var(--green);" id="inv-total-display">₹0</span>
+        </div>
+        <div class="error-msg" id="err-investment" style="margin-top:6px;">Total investment cannot exceed monthly income
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-label">Goals & Plans</div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-item-left">
+              <div>
+                <div class="toggle-label">Planning to start a business</div>
+                <div class="toggle-sub">We'll recommend MUDRA, PMEGP and MSME schemes</div>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="has_business_plan" />
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(5)">← Back</button>
+          <button class="btn btn-next" onclick="goToStep(7)">Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-section" id="step-7">
+      <div class="step-card">
+        <div class="step-title">Retirement Planning</div>
+        <div class="step-subtitle">This determines your investment horizon and recommended risk profile.</div>
+
+        <div class="field-group">
+          <div class="range-value-display" id="retire-display">Age 60</div>
+          <label class="field-label">Target Retirement Age</label>
+          <div class="range-wrap">
+            <input type="range" id="desired_retirement_age" min="40" max="75" value="60"
+              oninput="updateRetireSlider(this.value)" />
+            <div class="range-labels"><span>40 (Early)</span><span>60 (Standard)</span><span>75 (Late)</span></div>
+          </div>
+          <div class="field-hint">You have <strong id="yrs-to-retire">30</strong> years to build your retirement corpus.
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Do you already have a retirement plan?</label>
+          <div class="radio-grid">
+            <label class="radio-card"><input type="radio" name="has_retire" value="1" />
+              <div class="radio-card-inner">
+                <div class="rc-label">Yes</div>
+                <div class="rc-sub">NPS / EPF / PPF active</div>
+              </div>
+            </label>
+            <label class="radio-card"><input type="radio" name="has_retire" value="0" checked />
+              <div class="radio-card-inner">
+                <div class="rc-label">Not yet</div>
+                <div class="rc-sub">I need to start one</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="validation-banner">
+          <div class="vb-title">⚠️ Please fix the following before continuing:</div>
+          <ul class="vb-list" id="vb-list"></ul>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-back" onclick="goToStep(6)">← Back</button>
+          <button class="btn btn-submit" id="submit-btn" onclick="submitForm()">🔍 Generate My Plan</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading-screen">
+      <div class="step-card" style="padding:60px 40px;text-align:center;">
+        <div class="loader"></div>
+        <div class="loading-text">Analysing your financial profile…</div>
+        <div class="loading-sub">Running ML models · Matching government schemes · Building your plan</div>
+      </div>
+    </div>
+
+
+    <div id="results-screen"></div>
+
+  </div>
+
+  
+  <div class="modal-overlay" id="schemeModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="mTitle"></h3>
+        <p id="mCat" style="opacity:.7;font-size:.73rem;margin-top:2px;"></p>
+        <div id="mBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-body-inner">
+        <div class="modal-section" id="mDescSection">
+          <h4>About this Scheme</h4>
+          <p id="mDesc" style="line-height:1.6;"></p>
+        </div>
+        <div class="modal-section" id="mAmtSection">
+          <h4>Financial Benefit</h4>
+          <p id="mAmt"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Eligibility</h4>
+          <p id="mElig"></p>
+        </div>
+        <div class="modal-section">
+          <h4> How to Apply</h4>
+          <p id="mApp"></p>
+        </div>
+        <div class="modal-section" id="mDocSection">
+          <h4> Required Documents</h4>
+          <p id="mDoc"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Provided By</h4>
+          <p id="mProv"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_STEPS = 7;
+    let currentStep = 1;
+
+    const STEP_META = [
+      { label: 'About You' }, { label: 'Background' }, { label: 'Income & Job' },
+      { label: 'Housing & Costs' }, { label: 'Insurance' }, { label: 'Investments' }, { label: 'Retirement' },
+    ];
+
+    const INV_META = {
+      Mutual_Funds: { icon: '', label: 'Mutual Funds / SIP', hint: 'Enter monthly SIP amount', freq_default: 'monthly' },
+      ELSS: { icon: '', label: 'ELSS / Tax Saver', hint: 'Monthly investment', freq_default: 'monthly' },
+      Stocks: { icon: '', label: 'Stocks / Equity', hint: 'Average monthly investment', freq_default: 'monthly' },
+      FD: { icon: '', label: 'Fixed Deposit', hint: 'Monthly equivalent contribution', freq_default: 'monthly' },
+      PPF: { icon: '', label: 'PPF', hint: 'Enter yearly → we normalise', freq_default: 'yearly' },
+      NPS: { icon: '', label: 'NPS', hint: 'Monthly contribution', freq_default: 'monthly' },
+      Gold: { icon: '', label: 'Gold / SGB', hint: 'Average monthly equivalent', freq_default: 'monthly' },
+      Real_Estate: { icon: '', label: 'Real Estate', hint: 'Monthly EMI / contribution', freq_default: 'monthly' },
+      Crypto: { icon: '', label: 'Crypto', hint: 'Average monthly investment', freq_default: 'monthly' },
+    };
+
+    function buildDots() {
+      const c = document.getElementById('dots-row'); c.innerHTML = '';
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+        c.appendChild(d);
+      }
+    }
+    function updateProgress() {
+      document.getElementById('progress-fill').style.width = (currentStep / TOTAL_STEPS * 100) + '%';
+      document.getElementById('step-label').textContent = STEP_META[currentStep - 1].label;
+      document.getElementById('step-count').textContent = `Step ${currentStep} of ${TOTAL_STEPS}`;
+      buildDots();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep(target) {
+      if (target > currentStep && !validateStep(currentStep)) return;
+      document.getElementById('step-' + currentStep)?.classList.remove('active');
+      document.getElementById('step-' + target)?.classList.add('active');
+      currentStep = target;
+      updateProgress();
+    }
+
+    function showErr(id, msg) { const e = document.getElementById(id); if (e) { e.textContent = msg; e.classList.add('show'); } }
+    function hideErr(id) { document.getElementById(id)?.classList.remove('show'); }
+    function markErr(id) { document.getElementById(id)?.classList.add('error'); }
+    function clearErr(id) { document.getElementById(id)?.classList.remove('error'); }
+
+    function validateStep(step) {
+      let ok = true;
+
+      if (step === 1) {
+        const age = parseInt(document.getElementById('age').value);
+        const marital = document.querySelector('input[name=marital]:checked')?.value;
+        const kids = parseInt(document.getElementById('num_children').value) || 0;
+        if (!age || age < 18 || age > 80) { showErr('err-age', 'Enter a valid age (18–80)'); markErr('age'); ok = false; }
+        else { hideErr('err-age'); clearErr('age'); }
+        if (kids > 0 && marital !== 'Married') { showErr('err-children', 'Children count requires Married status'); markErr('num_children'); ok = false; }
+        else { hideErr('err-children'); clearErr('num_children'); }
+      }
+
+      if (step === 2) {
+        if (!document.getElementById('state').value) { showErr('err-state', 'Please select your state'); markErr('state'); ok = false; }
+        else { hideErr('err-state'); clearErr('state'); }
+      }
+
+      if (step === 3) {
+        const inc = parseFloat(document.getElementById('income').value);
+        if (!inc || inc <= 0) { showErr('err-income', 'Please enter a valid monthly income'); markErr('income'); ok = false; }
+        else { hideErr('err-income'); clearErr('income'); }
+      }
+
+      if (step === 4) {
+        const inc = parseFloat(document.getElementById('income').value) || 0;
+        const rent = parseFloat(document.getElementById('rent').value) || 0;
+        const emi = parseFloat(document.getElementById('loan_repayment').value) || 0;
+        if (rent > inc && inc > 0) { showErr('err-rent', 'Rent cannot exceed monthly income'); markErr('rent'); ok = false; }
+        else { hideErr('err-rent'); clearErr('rent'); }
+        if (emi > inc && inc > 0) { showErr('err-emi', 'EMI cannot exceed monthly income'); markErr('loan_repayment'); ok = false; }
+        else { hideErr('err-emi'); clearErr('loan_repayment'); }
+      }
+
+      if (step === 5) {
+        const checks = [
+          { has: 'has_life_insurance', prem: 'life_insurance_premium', err: 'err-life-prem', label: 'Life' },
+          { has: 'has_health_insurance', prem: 'health_insurance_premium', err: 'err-health-prem', label: 'Health' },
+          { has: 'has_car_insurance', prem: 'car_insurance_premium', err: 'err-car-prem', label: 'Vehicle' },
+        ];
+        checks.forEach(c => {
+          if (document.getElementById(c.has).checked) {
+            const v = parseFloat(document.getElementById(c.prem).value) || 0;
+            if (v === 0) { showErr(c.err, `Enter your ${c.label} insurance premium`); markErr(c.prem); ok = false; }
+            else { hideErr(c.err); clearErr(c.prem); }
+          } else { hideErr(c.err); clearErr(c.prem); }
+        });
+      }
+
+      if (step === 6) {
+        const inc = parseFloat(document.getElementById('income').value) || 0;
+        const total = calcInvTotal();
+        if (total > inc && inc > 0) { showErr('err-investment', 'Total investment cannot exceed monthly income'); ok = false; }
+        else hideErr('err-investment');
+      }
+
+      return ok;
+    }
+
+    function handlePolicyToggle(type) {
+      const map = { life: 'life', health: 'health', car: 'car' };
+      const ppr = document.getElementById('ppr-' + map[type]);
+      const ti = document.getElementById('ti-' + map[type]);
+      const cb = document.getElementById('has_' + (type === 'car' ? 'car' : type) + '_insurance');
+      const on = cb.checked;
+      ppr.classList.toggle('open', on);
+      ti.classList.toggle('active', on);
+      if (!on) {
+        const premId = type + '_insurance_premium';
+        const el = document.getElementById(premId);
+        if (el) el.value = 0;
+        hideErr('err-' + type + '-prem');
+        clearErr(premId);
+      }
+    }
+
+    function getSelectedInvestments() {
+      return [...document.querySelectorAll('#inv-grid input[type=checkbox]:checked')].map(cb => cb.value);
+    }
+
+    function calcInvTotal() {
+      let total = 0;
+      getSelectedInvestments().forEach(type => {
+        const amtEl = document.getElementById('inv-amt-' + type);
+        const freqEl = document.getElementById('inv-freq-' + type);
+        if (!amtEl) return;
+        const amt = parseFloat(amtEl.value) || 0;
+        const freq = freqEl ? freqEl.value : 'monthly';
+        total += normalizePayment(amt, freq);
+      });
+      return Math.round(total);
+    }
+
+    function normalizePayment(amt, freq) {
+      if (freq === 'yearly' || freq === 'annual') return amt / 12;
+      if (freq === 'quarterly') return amt / 3;
+      if (freq === 'half-yearly') return amt / 6;
+      return amt;
+    }
+
+    function updateInvTotal() {
+      const total = calcInvTotal();
+      const bar = document.getElementById('inv-total-bar');
+      const disp = document.getElementById('inv-total-display');
+      if (total > 0) { bar.style.display = 'flex'; disp.textContent = '₹' + total.toLocaleString('en-IN'); }
+      else { bar.style.display = 'none'; }
+    }
+
+    function updateInvAmounts() {
+      const selected = getSelectedInvestments();
+      const wrap = document.getElementById('inv-amounts-wrap');
+
+      wrap.querySelectorAll('.inv-amount-row').forEach(row => {
+        if (!selected.includes(row.dataset.type)) row.remove();
+      });
+
+      selected.forEach(type => {
+        if (document.querySelector(`.inv-amount-row[data-type="${type}"]`)) return;
+        const meta = INV_META[type] || { icon: '', label: type, hint: 'Monthly amount', freq_default: 'monthly' };
+        const div = document.createElement('div');
+        div.className = 'inv-amount-row';
+        div.dataset.type = type;
+        div.innerHTML = `
+      <div class="inv-row-icon">${meta.icon}</div>
+      <div class="inv-row-label">${meta.label}</div>
+      <div class="inv-row-fields">
+        <div class="field-group">
+          <label class="field-label">Amount (₹)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">₹</span>
+            <input type="number" id="inv-amt-${type}" placeholder="0" value="0" min="0"
+                   oninput="updateInvTotal()" />
+          </div>
+          <div class="field-hint">${meta.hint}</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Frequency</label>
+          <select id="inv-freq-${type}" onchange="updateInvTotal()">
+            <option value="monthly"   ${meta.freq_default === 'monthly' ? 'selected' : ''}>Monthly</option>
+            <option value="quarterly" ${meta.freq_default === 'quarterly' ? 'selected' : ''}>Quarterly</option>
+            <option value="half-yearly">Half-Yearly</option>
+            <option value="yearly"    ${meta.freq_default === 'yearly' ? 'selected' : ''}>Yearly</option>
+          </select>
+        </div>
+      </div>`;
+        wrap.appendChild(div);
+      });
+
+      updateInvTotal();
+    }
+
+    document.querySelectorAll('input[name=marital]').forEach(r => {
+      r.addEventListener('change', () => {
+        const married = document.querySelector('input[name=marital]:checked')?.value === 'Married';
+        document.getElementById('reveal-children').classList.toggle('open', married);
+        if (!married) { document.getElementById('num_children').value = 0; document.getElementById('reveal-child-plans').classList.remove('open'); }
+        checkChildPlans();
+      });
+    });
+    document.getElementById('num_children').addEventListener('input', checkChildPlans);
+    function checkChildPlans() {
+      const married = document.querySelector('input[name=marital]:checked')?.value === 'Married';
+      const kids = parseInt(document.getElementById('num_children').value) || 0;
+      document.getElementById('reveal-child-plans').classList.toggle('open', married && kids > 0);
+    }
+
+
+    function toggleDisability() {
+      const hasDis = document.querySelector('input[name=has_disability]:checked')?.value === 'yes';
+      document.getElementById('reveal-disability').classList.toggle('open', hasDis);
+      if (!hasDis) {
+        document.querySelectorAll('.disability-type').forEach(cb => cb.checked = false);
+      }
+    }
+
+    function toggleRent() {
+      const renting = document.querySelector('input[name=housing]:checked')?.value === 'Rent';
+      document.getElementById('reveal-rent').classList.toggle('open', renting);
+      if (!renting) document.getElementById('rent').value = 0;
+    }
+
+    function updateRetireSlider(val) {
+      const age = parseInt(document.getElementById('age').value) || 30;
+      const yrs = Math.max(1, parseInt(val) - age);
+      document.getElementById('retire-display').textContent = 'Age ' + val;
+      document.getElementById('yrs-to-retire').textContent = yrs;
+      const pct = ((val - 40) / 35) * 100;
+      document.getElementById('desired_retirement_age').style.background =
+        `linear-gradient(90deg,var(--accent) ${pct}%,var(--border) ${pct}%)`;
+    }
+    updateRetireSlider(60);
+
+    function buildPayload() {
+      const marital = document.querySelector('input[name=marital]:checked')?.value || 'Single';
+      const kids = parseInt(document.getElementById('num_children').value) || 0;
+      const showChild = (marital === 'Married' && kids > 0);
+      const selected = getSelectedInvestments();
+
+      const inv_amounts = {}, inv_frequencies = {};
+      selected.forEach(type => {
+        inv_amounts[type] = parseFloat(document.getElementById('inv-amt-' + type)?.value) || 0;
+        inv_frequencies[type] = document.getElementById('inv-freq-' + type)?.value || 'monthly';
+      });
+
+      return {
+        age: parseInt(document.getElementById('age').value) || 30,
+        gender: document.getElementById('gender').value,
+        marital_status: marital,
+        num_children: showChild ? kids : 0,
+        dependents: parseInt(document.getElementById('dependents').value) || 0,
+        child_plan_education: showChild && document.getElementById('child_plan_education').checked,
+        child_plan_marriage: showChild && document.getElementById('child_plan_marriage').checked,
+        child_plan_abroad: showChild && document.getElementById('child_plan_abroad').checked,
+
+        has_disability: document.querySelector('input[name=has_disability]:checked')?.value === 'yes',
+        disability_types: [...document.querySelectorAll('.disability-type:checked')].map(cb => cb.value),
+
+        state: document.getElementById('state').value || 'Other',
+        community: document.getElementById('community').value || 'general',
+        religion: document.getElementById('religion').value || 'any',
+
+        income: parseFloat(document.getElementById('income').value) || 0,
+        income_frequency: 'monthly',
+        occupation: document.querySelector('input[name=occupation]:checked')?.value || 'Salaried',
+        education_qualification: document.getElementById('education_qualification').value || '',
+        city_tier: document.querySelector('input[name=city_tier]:checked')?.value || 'Tier_2',
+
+        housing_status: document.querySelector('input[name=housing]:checked')?.value || 'Rent',
+        rent: parseFloat(document.getElementById('rent').value) || 0,
+        loan_repayment: parseFloat(document.getElementById('loan_repayment').value) || 0,
+        groceries: parseFloat(document.getElementById('groceries').value) || 0,
+        transport: parseFloat(document.getElementById('transport').value) || 0,
+        healthcare: parseFloat(document.getElementById('healthcare').value) || 0,
+        education: parseFloat(document.getElementById('education').value) || 0,
+
+        has_life_insurance: document.getElementById('has_life_insurance').checked,
+        has_health_insurance: document.getElementById('has_health_insurance').checked,
+        has_car_insurance: document.getElementById('has_car_insurance').checked,
+        life_insurance_premium: parseFloat(document.getElementById('life_insurance_premium').value) || 0,
+        health_insurance_premium: parseFloat(document.getElementById('health_insurance_premium').value) || 0,
+        car_insurance_premium: parseFloat(document.getElementById('car_insurance_premium').value) || 0,
+        life_insurance_frequency: document.getElementById('life_insurance_frequency').value,
+        health_insurance_frequency: document.getElementById('health_insurance_frequency').value,
+        car_insurance_frequency: document.getElementById('car_insurance_frequency').value,
+
+        investments_list: selected,
+        investment_amounts: inv_amounts,
+        investment_frequencies: inv_frequencies,
+
+        has_business_plan: document.getElementById('has_business_plan').checked ? 1 : 0,
+        desired_retirement_age: parseInt(document.getElementById('desired_retirement_age').value) || 60,
+        has_retirement_plan: parseInt(document.querySelector('input[name=has_retire]:checked')?.value || '0'),
+      };
+    }
+
+    async function submitForm() {
+      document.getElementById('validation-banner').classList.remove('show');
+      for (let s = 1; s < TOTAL_STEPS; s++) {
+        if (!validateStep(s)) { goToStep(s); return; }
+      }
+
+      for (let i = 1; i <= TOTAL_STEPS; i++) document.getElementById('step-' + i)?.classList.remove('active');
+      document.getElementById('progress-header').style.display = 'none';
+      document.getElementById('loading-screen').style.display = 'block';
+
+      const payload = buildPayload();
+      try {
+        const res = await fetch('/predict', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        document.getElementById('loading-screen').style.display = 'none';
+
+        if (res.status === 422 && data.validation_errors) {
+          document.getElementById('progress-header').style.display = 'block';
+          document.getElementById('step-' + TOTAL_STEPS).classList.add('active');
+          currentStep = TOTAL_STEPS; updateProgress();
+          document.getElementById('vb-list').innerHTML = data.validation_errors.map(e => `<li>${e}</li>`).join('');
+          document.getElementById('validation-banner').classList.add('show');
+          document.getElementById('validation-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        if (data.error) { showErrorScreen(data.error); return; }
+        renderResults(data, payload);
+      } catch (e) {
+        document.getElementById('loading-screen').style.display = 'none';
+        showErrorScreen('Connection error — make sure the Flask server is running.');
+      }
+    }
+
+    function showErrorScreen(msg) {
+      const rs = document.getElementById('results-screen');
+      rs.style.display = 'block';
+      rs.innerHTML = `<div class="step-card" style="text-align:center;padding:48px 32px;"><div style="font-size:3rem;margin-bottom:16px;">⚠️</div><div style="font-size:1rem;font-weight:700;color:var(--red);margin-bottom:8px;">Something went wrong</div><div style="font-size:.86rem;color:var(--muted);">${msg}</div><button class="btn-restart" onclick="restartWizard()">↺ Start Over</button></div>`;
+    }
+
+    let _schemes = [];
+    function inr(n) {
+      const v = Math.round(n || 0);
+      return (v < 0 ? '-₹' : '₹') + Math.abs(v).toLocaleString('en-IN');
+    }
+
+    function renderResults(data, payload) {
+      const risk = data.risk_level;
+      const recs = data.recommendations || {};
+      const metrics = data.metrics || {};
+      const plan = recs.savings_plan || {};
+      const breakdown = recs.monthly_breakdown || {};
+      _schemes = recs.schemes || [];
+
+      const chips = [
+        payload.occupation?.replace(/_/g, ' '),
+        payload.city_tier?.replace(/_/g, ' '),
+        payload.state || null,
+        payload.housing_status === 'Rent' ? 'Renting' : 'Own Home',
+        payload.num_children > 0 ? `${payload.num_children} child${payload.num_children > 1 ? 'ren' : ''}` : null,
+        payload.community && payload.community !== 'all' ? payload.community.toUpperCase() : null,
+        payload.gender || null,
+        payload.has_disability ? (payload.disability_types && payload.disability_types.length ? 'PwD: ' + payload.disability_types.join(', ') : 'Person with Disability') : null,
+      ].filter(Boolean);
+
+      const alertsHTML = (recs.alerts || []).map(a =>
+        `<div class="alert-strip ${a.includes('CRITICAL') ? 'critical' : ''}">${a.includes('CRITICAL') ? '🔴' : '⚠️'} ${a}</div>`
+      ).join('');
+
+      const alloc = plan.allocation || {};
+      const maxAlloc = Math.max(...Object.values(alloc).filter(v => v > 0), 1);
+      const allocBarsHTML = Object.entries(alloc).filter(([, v]) => v > 0).map(([k, v]) => `
+    <div class="alloc-bar-row">
+      <span class="alloc-label">${k}</span>
+      <div class="alloc-track"><div class="alloc-fill" style="width:${Math.round(v / maxAlloc * 100)}%"></div></div>
+      <span class="alloc-value">${inr(v)}</span>
+    </div>`).join('');
+
+      const insBkd = breakdown.insurance_breakdown || {};
+      const insBkdHTML = Object.entries(insBkd).filter(([, v]) => v > 0).map(([k, v]) =>
+        `<div class="budget-row sub"><span class="budget-label">↳ ${k}</span><span class="budget-value sub">${inr(v)}</span></div>`
+      ).join('');
+
+      const invBkd = breakdown.investment_breakdown || {};
+      const invBkdHTML = Object.entries(invBkd).filter(([, v]) => v > 0).map(([k, v]) =>
+        `<div class="budget-row sub"><span class="budget-label">↳ ${k.replace(/_/g, ' ')}</span><span class="budget-value sub">${inr(v)}</span></div>`
+      ).join('');
+
+      const adviceHTML = (recs.advice || []).map(a => `<div class="advice-item"><span class="advice-arrow">→</span><span>${a}</span></div>`).join('');
+      const schemesHTML = _schemes.length
+        ? _schemes.map((s, i) => {
+          const catLabel = (s.category || '').split(',')[0].trim();
+          const onlineBadge = s.online
+            ? `<span style="background:#d1fae5;color:#065f46;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;">🌐 Online</span>`
+            : '';
+          const disBadge = (s.disability_relevance === 'Exclusively for PwD')
+            ? `<span style="background:#ede9fe;color:#5b21b6;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;">♿ PwD Exclusive</span>`
+            : (s.disability_relevance === 'Includes PwD')
+              ? `<span style="background:#f0f9ff;color:#0369a1;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;">♿ PwD Eligible</span>`
+              : '';
+          const natBadge = s.is_national
+            ? `<span style="background:#e0e7ff;color:#3730a3;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;">🇮🇳 National</span>`
+            : `<span style="background:#fef3c7;color:#92400e;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;">📍 ${s.state || 'State'}</span>`;
+
+          return `
+        <div class="scheme-card" onclick="openModal(${i})">
+          <span class="scheme-details-btn">Details ↗</span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:5px;">
+            <span class="scheme-tag">${catLabel}</span>${onlineBadge}${disBadge}${natBadge}
+          </div>
+          <h4>${s.name}</h4>
+          ${s.description ? `<div class="scheme-preview" style="margin-top:5px;font-size:.8rem;color:var(--text);line-height:1.5;">${s.description}</div>` : ''}
+          ${s.eligibility ? `<div class="scheme-preview" style="margin-top:4px;font-size:.75rem;color:var(--muted);line-height:1.4;">${s.eligibility}</div>` : ''}
+        </div>`;
+        }).join('')
+        : `<p style="color:var(--muted);font-size:.84rem;">Visit <a href="https://myscheme.gov.in" target="_blank" style="color:var(--accent)">myscheme.gov.in</a> for more schemes.</p>`;
+
+      document.getElementById('results-screen').innerHTML = `
+    <div class="step-card" style="margin-bottom:14px;">
+      <div class="result-hero">
+        <h2>Your Financial Plan is Ready</h2>
+        <p>Based on your profile - here's your personalised monthly strategy</p>
+        <div class="profile-summary" style="justify-content:center;margin-top:12px;">
+          ${chips.map(c => `<span class="profile-chip">${c}</span>`).join('')}
+        </div>
+        <div class="risk-badge ${risk}">
+          ${risk === 'Low' ? '🟢' : risk === 'Medium' ? '🟡' : '🔴'} ${risk} Financial Risk &nbsp;·&nbsp; ${data.financial_category}
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kv">${metrics.savings_capacity || 0}%</div><div class="kl">Savings Capacity</div></div>
+          <div class="kpi-box"><div class="kv">${metrics.debt_to_income || 0}%</div><div class="kl">Debt-to-Income</div></div>
+          <div class="kpi-box"><div class="kv">${data.risk_confidence || 0}%</div><div class="kl">Model Confidence</div></div>
+          <div class="kpi-box"><div class="kv">${inr(metrics.monthly_income)}</div><div class="kl">Monthly Income</div></div>
+          <div class="kpi-box"><div class="kv">${inr(breakdown.total_expenses)}</div><div class="kl">Total Expenses</div></div>
+          <div class="kpi-box" style="${breakdown.is_deficit ? 'background:#fef2f2;' : ''}"><div class="kv" style="${breakdown.is_deficit ? 'color:#ef4444;' : ''}">${inr(breakdown.remaining_savings)}</div><div class="kl">${breakdown.is_deficit ? 'Monthly Deficit' : 'Available to Save'}</div></div>
+        </div>
+      </div>
+    </div>
+
+    ${alertsHTML ? `<div style="margin-bottom:4px;">${alertsHTML}</div>` : ''}
+
+    ${(recs.deficit_strategies && recs.deficit_strategies.length) ? `
+    <div class="res-section" style="border:2px solid #ef4444;border-radius:12px;overflow:hidden;margin-bottom:6px;">
+      <div class="res-section-header" style="background:#fef2f2;color:#b91c1c;border-bottom:1.5px solid #fecaca;">
+        🚨 Deficit Action Plan
+        <span style="margin-left:auto;font-size:.7rem;font-weight:500;opacity:.7;">${breakdown.deficit_amount ? 'Rs ' + breakdown.deficit_amount.toLocaleString('en-IN') + ' gap/mo' : ''}</span>
+      </div>
+      <div class="res-section-body" style="background:#fff5f5;">
+        ${recs.deficit_strategies.map((s, i) => `
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;${i > 0 ? 'border-top:1px solid #fecaca;' : ''}">
+            <div style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:${i === 0 ? '#ef4444' : '#fca5a5'};color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;">${i === 0 ? '!' : i}</div>
+            <div style="font-size:.82rem;color:${i === 0 ? '#991b1b' : '#374151'};font-weight:${i === 0 ? '700' : '400'};line-height:1.55;">${s}</div>
+          </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="res-section">
+      <div class="res-section-header"> Monthly Budget Breakdown <span style="margin-left:auto;font-size:.7rem;font-weight:500;opacity:.6;">${plan.rule || ''}</span></div>
+      <div class="res-section-body">
+        <div class="budget-row"><span class="budget-label strong">Monthly Income</span><span class="budget-value green">${inr(metrics.monthly_income)}</span></div>
+        ${breakdown.rent > 0 ? `<div class="budget-row"><span class="budget-label">Rent</span><span class="budget-value red">${inr(breakdown.rent)}</span></div>` : ''}
+        ${breakdown.loan_emi > 0 ? `<div class="budget-row"><span class="budget-label">Loan EMI</span><span class="budget-value red">${inr(breakdown.loan_emi)}</span></div>` : ''}
+        ${breakdown.insurance_monthly > 0 ? `
+          <div class="budget-row"><span class="budget-label">Insurance (Total)</span><span class="budget-value red">${inr(breakdown.insurance_monthly)}</span></div>
+          ${insBkdHTML}` : ''}
+        ${breakdown.groceries > 0 ? `<div class="budget-row"><span class="budget-label">Groceries</span><span class="budget-value red">${inr(breakdown.groceries)}</span></div>` : ''}
+        ${breakdown.transport > 0 ? `<div class="budget-row"><span class="budget-label">Transport</span><span class="budget-value red">${inr(breakdown.transport)}</span></div>` : ''}
+        ${breakdown.healthcare > 0 ? `<div class="budget-row"><span class="budget-label">Healthcare</span><span class="budget-value red">${inr(breakdown.healthcare)}</span></div>` : ''}
+        ${breakdown.education > 0 ? `<div class="budget-row"><span class="budget-label">Education</span><span class="budget-value red">${inr(breakdown.education)}</span></div>` : ''}
+        ${breakdown.current_investment > 0 ? `
+          <div class="budget-row"><span class="budget-label">Investments (Total)</span><span class="budget-value red">${inr(breakdown.current_investment)}</span></div>
+          ${invBkdHTML}` : ''}
+        <div class="budget-row" style="border-top:2px solid var(--border);margin-top:4px;padding-top:10px;">
+          <span class="budget-label strong">Total Expenses</span><span class="budget-value red">${inr(breakdown.total_expenses)}</span>
+        </div>
+        <div class="budget-row">
+          <span class="budget-label strong">${breakdown.is_deficit ? '⚠️ Monthly Deficit' : 'Available for Savings'}</span>
+          <span class="budget-value ${breakdown.is_deficit ? 'red' : 'accent'}">${inr(breakdown.remaining_savings)}</span>
+        </div>
+        <div class="budget-row"><span class="budget-label">Retirement Strategy</span><span class="budget-value" style="font-size:.78rem;color:var(--muted);text-align:right;max-width:55%;">${plan.retirement_style || '—'}</span></div>
+      </div>
+    </div>
+
+    <div class="res-section">
+      <div class="res-section-header"> Monthly Savings Allocation</div>
+      <div class="res-section-body">
+        ${allocBarsHTML || '<p style="color:var(--muted);font-size:.84rem;">Increase savings capacity to see allocation.</p>'}
+        ${Object.keys(alloc).length ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1.5px solid var(--border);"><span style="font-size:.82rem;font-weight:700;">Total Allocated</span><span style="font-size:.9rem;font-weight:800;color:var(--accent);">${inr(Object.values(alloc).reduce((a, b) => a + b, 0))}/mo</span></div>` : ''}
+      </div>
+    </div>
+
+    <div class="res-section">
+      <div class="res-section-header">💡 Personalised Financial Advice</div>
+      <div class="res-section-body">${adviceHTML}</div>
+    </div>
+
+    <div class="res-section">
+      <div class="res-section-header"> Recommended Government Schemes <span style="margin-left:8px;font-size:.68rem;font-weight:500;opacity:.6;">Click for full details</span></div>
+      <div class="res-section-body">${schemesHTML}</div>
+    </div>
+
+
+    <div class="res-section" style="background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:12px;overflow:hidden;">
+      <div class="res-section-body" style="text-align:center;padding:20px 24px;">
+        <div style="font-size:1.3rem;margin-bottom:6px;">🌐</div>
+        <div style="font-size:.88rem;font-weight:700;color:#fff;margin-bottom:4px;">Looking for more government schemes?</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-bottom:14px;">Browse the complete database of Indian government welfare schemes</div>
+        <a href="https://www.govtschemes.in/" target="_blank" rel="noopener noreferrer"
+           style="display:inline-block;background:#fff;color:#312e81;font-weight:700;font-size:.82rem;padding:9px 24px;border-radius:8px;text-decoration:none;letter-spacing:.3px;transition:opacity .15s;"
+           onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          Visit govtschemes.in →
+        </a>
+      </div>
+    </div>
+
+    <div style="text-align:center;"><button class="btn-restart" onclick="restartWizard()"> Start a New Plan</button></div>`;
+
+      document.getElementById('results-screen').style.display = 'block';
+      document.getElementById('results-screen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      setTimeout(() => {
+        document.querySelectorAll('.alloc-fill').forEach(el => {
+          const w = el.style.width; el.style.width = '0%';
+          setTimeout(() => { el.style.width = w; }, 100);
+        });
+      }, 100);
+    }
+
+    function restartWizard() {
+      document.getElementById('results-screen').style.display = 'none';
+      document.getElementById('results-screen').innerHTML = '';
+      document.getElementById('loading-screen').style.display = 'none';
+      document.getElementById('progress-header').style.display = 'block';
+      document.getElementById('validation-banner').classList.remove('show');
+      currentStep = 1;
+      for (let i = 1; i <= TOTAL_STEPS; i++) document.getElementById('step-' + i)?.classList.toggle('active', i === 1);
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(idx) {
+      const s = _schemes[idx]; if (!s) return;
+
+      document.getElementById('mTitle').textContent = s.name || '';
+      document.getElementById('mCat').textContent = (s.category || '').split(',')[0].trim();
+
+      const descSection = document.getElementById('mDescSection');
+      if (s.description && s.description.trim()) {
+        document.getElementById('mDesc').textContent = s.description;
+        descSection.style.display = '';
+      } else { descSection.style.display = 'none'; }
+
+      const badges = [];
+      if (s.online) badges.push(`<span style="background:#d1fae5;color:#065f46;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">🌐 Apply Online</span>`);
+      if (s.is_national) badges.push(`<span style="background:#e0e7ff;color:#3730a3;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">🇮🇳 National Scheme</span>`);
+      else if (s.state) badges.push(`<span style="background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">📍 ${s.state}</span>`);
+      if (s.benefit_type) badges.push(`<span style="background:#f0fdf4;color:#14532d;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">${s.benefit_type} benefit</span>`);
+      if (s.disability_relevance === 'Exclusively for PwD') badges.push(`<span style="background:#ede9fe;color:#5b21b6;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">♿ PwD Exclusive${s.disability_type ? ': ' + s.disability_type : ''}</span>`);
+      else if (s.disability_relevance === 'Includes PwD') badges.push(`<span style="background:#f0f9ff;color:#0369a1;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;">♿ PwD Eligible${s.disability_type ? ': ' + s.disability_type : ''}</span>`);
+      document.getElementById('mBadges').innerHTML = badges.join('');
+
+      const amtSection = document.getElementById('mAmtSection');
+      if (s.financial_amount) {
+        document.getElementById('mAmt').textContent = s.financial_amount;
+        amtSection.style.display = '';
+      } else { amtSection.style.display = 'none'; }
+
+      document.getElementById('mElig').textContent = s.eligibility || 'Check official website.';
+      document.getElementById('mApp').textContent = s.application || 'Visit official website.';
+
+      const docSection = document.getElementById('mDocSection');
+      if (s.documents && s.documents.trim()) {
+        document.getElementById('mDoc').textContent = s.documents;
+        docSection.style.display = '';
+      } else { docSection.style.display = 'none'; }
+
+      document.getElementById('mProv').textContent = s.provider || 'Government of India';
+
+      document.getElementById('schemeModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e) { if (e.target === document.getElementById('schemeModal')) closeModalDirect(); }
+    function closeModalDirect() { document.getElementById('schemeModal').classList.remove('open'); document.body.style.overflow = ''; }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+    updateProgress();
+  </script>
+</body>
+
+</html>
